@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Prediction Demo</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0a0a0a,#161616);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:500px;
+background:#1b1b1b;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,255,255,0.08);
+text-align:center;
+}
+
+h1{
+margin-bottom:15px;
+}
+
+#timer{
+font-size:40px;
+font-weight:bold;
+color:#00ff88;
+margin:15px 0;
+}
+
+.buttons{
+margin:15px 0;
+}
+
+button{
+border:none;
+padding:12px 20px;
+border-radius:12px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin:5px;
+font-size:16px;
+}
+
+.red{
+background:#ff3b30;
+}
+
+.green{
+background:#34c759;
+}
+
+.violet{
+background:#af52de;
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+.card{
+background:#252525;
+padding:12px;
+border-radius:12px;
+margin-top:12px;
+}
+
+.stats{
+margin-top:15px;
+font-size:18px;
+}
+
+.reset-btn{
+background:linear-gradient(135deg,#ff3b30,#ff6b6b);
+box-shadow:0 4px 15px rgba(255,59,48,.4);
+margin-top:15px;
+}
+
+.history{
+word-break:break-word;
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎮 Color Prediction Real</h1>
+
+<div id="timer">30</div>
+
+<p>Select a Color</p>
+
+<div class="buttons">
+<button class="red" onclick="predict('Red')">Red</button>
+<button class="green" onclick="predict('Green')">Green</button>
+<button class="violet" onclick="predict('Violet')">Violet</button>
+</div>
+
+<div id="selected" class="card">
+No Color Selected
+</div>
+
+<div id="result" class="card">
+Result will appear here
+</div>
+
+<div class="stats">
+🏆 Wins: <span id="wins">0</span><br>
+💀 Losses: <span id="losses">0</span>
+</div>
+
+<div class="card">
+<h3>Last 10 Results</h3>
+<div id="history" class="history">
+No results yet
+</div>
+</div>
+
+<button class="reset-btn" onclick="resetGame()">
+🔄 Reset Game
+</button>
+
+</div>
+
+<script>
+
+let wins = 0;
+let losses = 0;
+let selectedColor = null;
+let historyList = [];
+
+function predict(color){
+
+selectedColor = color;
+
+document.getElementById("selected").innerHTML =
+"Selected: <b>" + color + "</b>";
+
+}
+
+function generateResult(){
+
+const colors = ["Red","Green","Violet"];
+
+const result =
+colors[Math.floor(Math.random()*colors.length)];
+
+historyList.unshift(result);
+
+if(historyList.length > 10){
+historyList.pop();
+}
+
+document.getElementById("history").innerHTML =
+historyList.join(" ➜ ");
+
+if(selectedColor){
+
+if(selectedColor === result){
+
+wins++;
+
+document.getElementById("result").innerHTML =
+"✅ WIN | Result: <b>" + result + "</b>";
+
+}else{
+
+losses++;
+
+document.getElementById("result").innerHTML =
+"❌ LOSS | Result: <b>" + result + "</b>";
+
+}
+
+document.getElementById("wins").innerText = wins;
+document.getElementById("losses").innerText = losses;
+
+selectedColor = null;
+
+document.getElementById("selected").innerHTML =
+"No Color Selected";
+
+}else{
+
+document.getElementById("result").innerHTML =
+"🎲 Result: <b>" + result + "</b>";
+
+}
+
+}
+
+let timeLeft = 30;
+
+setInterval(function(){
+
+timeLeft--;
+
+document.getElementById("timer").innerText =
+timeLeft;
+
+if(timeLeft <= 0){
+
+generateResult();
+
+timeLeft = 30;
+
+}
+
+},1000);
+
+function resetGame(){
+
+if(!confirm("Reset the game?")){
+return;
+}
+
+wins = 0;
+losses = 0;
+historyList = [];
+selectedColor = null;
+
+document.getElementById("wins").innerText = "0";
+document.getElementById("losses").innerText = "0";
+
+document.getElementById("history").innerHTML =
+"No results yet";
+
+document.getElementById("result").innerHTML =
+"Result will appear here";
+
+document.getElementById("selected").innerHTML =
+"No Color Selected";
+
+}
+
+</script>
+
+</body>
+</html>
